@@ -22,6 +22,11 @@ let posts=[
         username:"rohit",
         content:"i am a hard worker"
     }
+    {
+        id : uuidv4(),
+        username:"Rishi",
+        content:"i am good coder"
+    }
 ]
 
 app.set("view engine","ejs")
