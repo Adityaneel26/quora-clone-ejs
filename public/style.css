@@ -1,0 +1,202 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* --- CSS Variables (Classic Light Theme) --- */
+:root {
+    --font-main: 'Poppins', sans-serif;
+    --clr-primary: #007bff; /* Professional Blue */
+    --clr-primary-hover: #0056b3; /* Darker Blue */
+    --clr-bg: #f8f9fa;       /* Light Grey Background */
+    --clr-bg-card: #ffffff;  /* White */
+    --clr-text-dark: #212529; /* Almost Black */
+    --clr-text-medium: #495057; /* Medium Grey */
+    --clr-border: #dee2e6;  /* Light Border */
+    --border-radius: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* --- General Styles & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--clr-bg);
+    color: var(--clr-text-dark);
+    padding: 2rem 1rem;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Header/Logo Styling --- */
+.logo {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+/* --- Main Posts Container --- */
+.card { /* This is your .posts-container */
+    max-width: 700px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem; /* Space between each post card */
+}
+
+/* --- Individual Post Card Styling --- */
+.main { /* This is your .post-card */
+    background-color: var(--clr-bg-card);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease;
+}
+
+.main:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Post Content Styling --- */
+.name { /* This is your .username */
+    color: var(--clr-text-dark);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.content {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--clr-text-medium);
+}
+
+/* --- Button Container & General Button Style --- */
+.post-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem; /* Space between buttons */
+}
+
+button {
+    font-family: var(--font-main);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Secondary Button Style (See Details, Edit) */
+.post-actions button {
+    background-color: #f1f3f5; /* Light grey button */
+    color: var(--clr-text-dark);
+    border: 1px solid var(--clr-border);
+}
+
+.post-actions button:hover {
+    background-color: #e9ecef; /* Slightly darker grey */
+}
+
+/* --- Primary 'Add New Post' Button --- */
+.btn { /* This is your .btn-primary */
+    display: block;
+    width: fit-content;
+    margin: 3rem auto 0; /* Center the button below the cards */
+    background-color: var(--clr-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn:hover {
+    background-color: var(--clr-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* --- Form Styling (for new.ejs & edit.ejs) --- */
+/* This will style your forms automatically */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: var(--clr-bg-card);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow);
+}
+
+form h2, form h1 {
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="password"],
+form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--clr-text-dark);
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="password"]:focus,
+form textarea:focus {
+    outline: none;
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* This styles the submit button in your forms */
+form button[type="submit"] {
+    background-color: var(--clr-primary);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+form button[type="submit"]:hover {
+    background-color: var(--clr-primary-hover);
+}
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+
+    .logo {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .main, form {
+        padding: 1.5rem;
+    }
+
+    .post-actions {
+        flex-direction: column; /* Stack buttons vertically */
+    }
+
+    .post-actions button {
+        width: 100%; /* Make buttons full-width */
+    }
+}
